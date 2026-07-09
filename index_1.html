@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rooster Roundup – Kauai Today</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Boogaloo&family=Nunito:wght@700;900&display=swap');
+
+:root{
+  --sun:#FFD93D; --coral:#FF5252; --teal:#00E5CC; --deep:#07111C;
+  --neon:#39FF14; --orange:#FF6B35; --purple:#8B5CF6;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--deep);}
+body{font-family:'Nunito',sans-serif;color:#fff;user-select:none;-webkit-user-select:none;}
+
+/* scanlines */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);}
+
+/* ─── SCREENS ─── */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.screen.hidden{display:none;}
+
+/* ─── GLOBAL BRAND FOOTER ─── */
+.brand-footer{
+  position:fixed;bottom:0;left:0;right:0;z-index:9000;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px 7px;
+  background:linear-gradient(to top,rgba(0,0,0,0.95),rgba(0,0,0,0.5));
+  border-top:1px solid rgba(255,217,61,0.25);
+}
+.bf-logo{font-family:'Press Start 2P',monospace;font-size:clamp(.48rem,1.5vw,.68rem);color:var(--sun);text-shadow:1px 1px 0 #7a5800;line-height:1.6;}
+.bf-logo span{display:block;font-size:clamp(.3rem,.9vw,.45rem);color:var(--teal);letter-spacing:2px;}
+.bf-handle{font-family:'Press Start 2P',monospace;font-size:clamp(.38rem,1.1vw,.56rem);color:var(--teal);text-shadow:0 0 8px rgba(0,229,204,.5);letter-spacing:1px;}
+.bf-copy{font-family:'Press Start 2P',monospace;font-size:clamp(.3rem,.85vw,.46rem);color:rgba(255,255,255,.28);letter-spacing:1px;}
+
+/* ─── BUTTONS ─── */
+.btn{font-family:'Press Start 2P',monospace;font-size:clamp(.55rem,1.6vw,.85rem);
+  padding:13px 26px;border:none;border-radius:4px;cursor:pointer;
+  transition:transform .1s,box-shadow .1s;text-transform:uppercase;letter-spacing:1px;}
+.btn:active{transform:translateY(3px)!important;}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 5px 0 #b71c1c,0 0 18px rgba(255,82,82,.4);}
+.btn-primary:hover{box-shadow:0 7px 0 #b71c1c,0 0 26px rgba(255,82,82,.6);}
+.btn-secondary{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.28);box-shadow:0 4px 0 rgba(0,0,0,.4);}
+.btn-teal{background:var(--teal);color:#000;box-shadow:0 5px 0 #007a6b;}
+
+/* page brand bar */
+.page-brand-bar{display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:760px;padding:8px 16px 5px;
+  border-bottom:1px solid rgba(255,217,61,.15);margin-bottom:4px;flex-shrink:0;}
+.pbb-name{font-family:'Press Start 2P',monospace;font-size:clamp(.52rem,1.7vw,.82rem);
+  color:var(--sun);text-shadow:2px 2px 0 #7a5800;letter-spacing:2px;}
+.pbb-sub{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.85vw,.42rem);
+  color:var(--teal);letter-spacing:2px;text-align:center;}
+
+/* ─── TITLE ─── */
+#title-screen{background:radial-gradient(ellipse at 50% 25%,#1a0a2e 0%,#07111C 70%);overflow:hidden;}
+.kt-brand-hdr{display:flex;flex-direction:column;align-items:center;margin-bottom:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.kt-name{font-family:'Press Start 2P',monospace;font-size:clamp(.68rem,2.4vw,1.1rem);
+  color:var(--teal);letter-spacing:4px;text-shadow:0 0 18px rgba(0,229,204,.6),2px 2px 0 rgba(0,0,0,.5);}
+.kt-divider{width:200px;height:2px;background:linear-gradient(90deg,transparent,var(--sun),transparent);margin:5px 0;}
+.kt-presents{font-family:'Press Start 2P',monospace;font-size:clamp(.3rem,.9vw,.46rem);
+  color:rgba(255,255,255,.38);letter-spacing:3px;}
+.pixel-title{font-family:'Press Start 2P',monospace;font-size:clamp(1.5rem,5.2vw,2.9rem);
+  color:var(--sun);text-shadow:4px 4px 0 #b8860b,8px 8px 0 rgba(0,0,0,.4),0 0 40px rgba(255,217,61,.7);
+  text-align:center;line-height:1.45;letter-spacing:2px;}
+.rooster-dance{font-size:clamp(3rem,10vw,6rem);animation:dance .75s steps(2) infinite;display:block;margin:8px auto;}
+@keyframes dance{0%{transform:rotate(-8deg) scaleX(1)}50%{transform:rotate(8deg) scaleX(-1)}}
+.marquee-lights{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap;justify-content:center;}
+.light{width:9px;height:9px;border-radius:50%;animation:lb 1s ease-in-out infinite;}
+.light:nth-child(odd){background:var(--coral);animation-delay:.5s;}
+.light:nth-child(even){background:var(--sun);}
+@keyframes lb{0%,100%{opacity:1;box-shadow:0 0 6px 2px currentColor}50%{opacity:.25;box-shadow:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ─── LEVEL SELECT ─── */
+#level-screen{background:linear-gradient(160deg,#07111C,#0e2235);
+  padding:14px 14px 58px;gap:8px;overflow-y:auto;justify-content:flex-start;padding-top:16px;}
+#level-screen h2{font-family:'Press Start 2P',monospace;font-size:clamp(.75rem,2.3vw,1.1rem);
+  color:var(--sun);text-shadow:3px 3px 0 #7a5800;}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:9px;width:100%;max-width:760px;}
+.lcard{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:13px 9px;text-align:center;cursor:pointer;
+  transition:transform .18s,border-color .18s,background .18s;position:relative;overflow:hidden;}
+.lcard:not(.locked):hover{transform:translateY(-4px);background:rgba(255,255,255,.12);
+  border-color:var(--teal);box-shadow:0 0 16px rgba(0,229,204,.3);}
+.lcard.locked{opacity:.38;cursor:not-allowed;}
+.lcard.bonus-card{border-color:var(--sun);background:rgba(255,217,61,.07);}
+.lcard.bonus-card:not(.locked):hover{border-color:var(--sun);box-shadow:0 0 20px rgba(255,217,61,.4);}
+.lcard.beach-card{border-color:#00bcd4;background:rgba(0,188,212,.07);}
+.lcard.beach-card:not(.locked):hover{border-color:#00e5ff;box-shadow:0 0 20px rgba(0,229,255,.35);}
+.lc-emoji{font-size:1.9rem;display:block;margin-bottom:4px;}
+.lc-name{font-family:'Press Start 2P',monospace;font-size:.52rem;color:var(--sun);line-height:1.5;}
+.lc-desc{font-size:.66rem;color:rgba(255,255,255,.52);margin-top:3px;line-height:1.3;}
+.lc-stars{font-size:.8rem;margin-top:4px;}
+.diff-badge{position:absolute;top:5px;right:5px;font-size:.42rem;padding:2px 5px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:1px;font-family:'Press Start 2P',monospace;}
+.d-easy{background:#27ae60;color:#fff;} .d-med{background:#f39c12;color:#fff;}
+.d-hard{background:#e74c3c;color:#fff;} .d-wild{background:linear-gradient(90deg,#e74c3c,#8e44ad);color:#fff;}
+.d-bonus{background:linear-gradient(90deg,var(--sun),var(--coral));color:#000;}
+.d-beach{background:linear-gradient(90deg,#00bcd4,#0288d1);color:#fff;}
+
+/* ─── HUD ─── */
+#hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;background:linear-gradient(to bottom,rgba(0,0,0,.82),transparent);z-index:100;gap:6px;}
+.hb{font-family:'Press Start 2P',monospace;background:rgba(0,0,0,.65);border:2px solid rgba(255,255,255,.15);
+  border-radius:5px;padding:5px 9px;font-size:clamp(.42rem,1.4vw,.65rem);white-space:nowrap;}
+.hb-brand{color:var(--teal);font-size:clamp(.36rem,.95vw,.52rem);}
+.hb-score{color:var(--teal);}
+.hb-timer{color:var(--sun);}
+.hb-timer.urgent{color:var(--coral);animation:pulse .5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#hud-level{position:fixed;top:50px;left:12px;z-index:100;font-family:'Press Start 2P',monospace;
+  font-size:clamp(.35rem,.95vw,.52rem);color:#fff;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:4px 8px;max-width:180px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#combo-display{position:fixed;top:68px;right:12px;font-family:'Press Start 2P',monospace;
+  font-size:.68rem;color:var(--neon);z-index:150;text-shadow:0 0 10px var(--neon);
+  opacity:0;transition:opacity .25s;pointer-events:none;}
+#combo-display.show{opacity:1;}
+
+/* cage bar */
+#cage-bar{position:fixed;bottom:34px;left:0;right:0;display:flex;align-items:center;
+  justify-content:center;gap:5px;padding:7px 12px 5px;
+  background:linear-gradient(to top,rgba(0,0,0,.88),transparent);z-index:100;}
+.cage-label{font-family:'Press Start 2P',monospace;font-size:.52rem;color:var(--sun);white-space:nowrap;}
+.cage-slots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:85vw;}
+.cs{width:26px;height:26px;border-radius:3px;background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;transition:all .18s;}
+.cs.filled{background:rgba(255,165,0,.25);border-color:var(--sun);}
+
+/* miss penalty indicator */
+#miss-count{position:fixed;top:68px;left:12px;z-index:150;font-family:'Press Start 2P',monospace;
+  font-size:.58rem;color:var(--coral);text-shadow:0 0 8px rgba(255,82,82,.5);pointer-events:none;}
+
+/* ── TIMER PROGRESS BAR ── */
+#timer-bar-wrap{position:fixed;top:46px;left:0;right:0;height:5px;z-index:99;background:rgba(0,0,0,.3);}
+#timer-bar{height:100%;background:var(--sun);transition:width .9s linear,background .3s;width:100%;}
+#timer-bar.low{background:var(--coral);}
+
+/* ── PAUSE BUTTON ── */
+#pause-btn{position:fixed;top:9px;right:120px;z-index:110;
+  font-family:'Press Start 2P',monospace;font-size:.55rem;
+  background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.7);border-radius:4px;padding:5px 9px;cursor:pointer;}
+#pause-btn:active{transform:scale(.93);}
+
+/* ── COMBO COLOR ESCALATION ── */
+#combo-display.c2{color:#FFD93D;text-shadow:0 0 10px #FFD93D;}
+#combo-display.c3{color:#FF6B35;text-shadow:0 0 12px #FF6B35;}
+#combo-display.c4{color:#FF5252;text-shadow:0 0 14px #FF5252;}
+#combo-display.c5{color:#8B5CF6;text-shadow:0 0 16px #8B5CF6;}
+#combo-display.c6{color:var(--neon);text-shadow:0 0 18px var(--neon),0 0 30px var(--neon);}
+#combo-display{font-size:.68rem;transition:font-size .15s;}
+#combo-display.c5{font-size:.82rem;}
+#combo-display.c6{font-size:1rem;}
+
+/* ── FEATHER PARTICLES ── */
+.feather{position:absolute;pointer-events:none;z-index:60;font-size:.9rem;
+  animation:featherFly .7s forwards ease-out;}
+@keyframes featherFly{
+  0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1;}
+  100%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.3);opacity:0;}
+}
+
+/* ── ROOSTER SPAWN POP-IN ── */
+@keyframes roosterSpawn{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+.rooster.spawning{animation:roosterSpawn .25s cubic-bezier(.34,1.56,.64,1) forwards;}
+.rooster.caught{animation:spin .38s forwards!important;pointer-events:none;}
+.rooster.fleeing{animation:flee .3s forwards!important;pointer-events:none;}
+
+/* ── LEVEL INTRO FLASH ── */
+#level-intro{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;opacity:0;transition:opacity .3s;}
+#level-intro.show{opacity:1;}
+#level-intro-text{font-family:'Boogaloo',cursive;font-size:clamp(1.4rem,5vw,2.5rem);
+  color:#fff;text-shadow:0 0 20px rgba(0,0,0,.8),2px 2px 0 rgba(0,0,0,.6);
+  text-align:center;padding:16px 28px;
+  background:rgba(0,0,0,.65);border-radius:12px;border:2px solid rgba(255,255,255,.2);
+  max-width:85vw;}
+
+/* ── NEW RECORD BANNER ── */
+#new-record{font-family:'Press Start 2P',monospace;font-size:clamp(.65rem,2vw,.9rem);
+  color:#FFD700;text-shadow:0 0 12px #FFD700,2px 2px 0 #7a5800;
+  animation:recordPop .5s cubic-bezier(.34,1.56,.64,1);
+  display:none;margin:4px 0;}
+#new-record.show{display:block;}
+@keyframes recordPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ─── GAME WRAP ─── */
+#game-wrap{position:fixed;inset:0;overflow:hidden;}
+canvas#bg-layer{position:absolute;inset:0;width:100%;height:100%;}
+#sprite-layer{position:absolute;inset:0;pointer-events:none;}
+
+/* lifeguard tower flash on beach levels */
+#lg-warning{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Press Start 2P',monospace;font-size:clamp(.7rem,2.5vw,1.1rem);
+  color:#FF5252;text-shadow:0 0 12px rgba(255,82,82,.8);
+  background:rgba(0,0,0,.75);border:2px solid #FF5252;border-radius:8px;
+  padding:10px 20px;z-index:160;pointer-events:none;
+  opacity:0;transition:opacity .3s;}
+#lg-warning.show{opacity:1;}
+
+/* rooster */
+.rooster{position:absolute;font-size:2.1rem;cursor:pointer;pointer-events:auto;z-index:10;
+  filter:drop-shadow(2px 3px 4px rgba(0,0,0,.6));will-change:transform;}
+.rooster.caught{animation:spin .38s forwards;pointer-events:none;}
+@keyframes spin{0%{transform:scale(1.4) rotate(0);opacity:1}
+  60%{transform:scale(.7) rotate(540deg);opacity:.7}
+  100%{transform:scale(0) rotate(720deg);opacity:0}}
+.rooster.fleeing{animation:flee .3s forwards;pointer-events:none;}
+@keyframes flee{0%{transform:scale(1);opacity:1}100%{transform:scale(2) translateY(-50px);opacity:0}}
+
+/* score pop */
+.spop{position:absolute;pointer-events:none;z-index:55;font-family:'Press Start 2P',monospace;
+  font-size:.95rem;animation:popUp .85s forwards;text-shadow:2px 2px 0 rgba(0,0,0,.6);}
+@keyframes popUp{0%{transform:translateY(0) scale(1.25);opacity:1}100%{transform:translateY(-65px) scale(.75);opacity:0}}
+
+/* ─── BONUS INTRO ─── */
+#bonus-intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:rgba(0,0,0,.88);gap:14px;}
+#bonus-intro.hidden{display:none;}
+.bonus-flash{font-family:'Press Start 2P',monospace;font-size:clamp(1.1rem,4.5vw,2.3rem);
+  color:var(--sun);text-shadow:4px 4px 0 #b8860b,0 0 40px rgba(255,217,61,.8);
+  animation:bFlash .4s ease-in-out infinite alternate;text-align:center;}
+@keyframes bFlash{0%{transform:scale(1);color:var(--sun)}100%{transform:scale(1.06);color:var(--coral)}}
+.bonus-sub{font-family:'Boogaloo',cursive;font-size:clamp(.95rem,2.8vw,1.5rem);color:#fff;
+  text-align:center;max-width:340px;line-height:1.5;}
+.bonus-cd{font-family:'Press Start 2P',monospace;font-size:clamp(2rem,7vw,3.8rem);color:var(--teal);margin-top:6px;}
+
+/* ─── PAUSE ─── */
+#pause-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:300;}
+#pause-overlay.hidden{display:none;}
+#pause-overlay h2{font-family:'Press Start 2P',monospace;font-size:1.6rem;color:var(--sun);}
+
+/* ─── RESULT ─── */
+#result-screen{background:radial-gradient(ellipse at 50% 40%,#1a2a0e 0%,#07111C 70%);
+  gap:9px;padding:16px 22px 58px;text-align:center;overflow-y:auto;justify-content:flex-start;padding-top:14px;}
+#result-title{font-family:'Press Start 2P',monospace;font-size:clamp(.85rem,3.2vw,1.5rem);
+  color:var(--sun);text-shadow:3px 3px 0 #7a5800;}
+#result-roosters{font-size:2.3rem;margin:5px 0;}
+#result-stars{font-size:2rem;margin:3px 0;}
+#result-msg{font-family:'Boogaloo',cursive;font-size:1.15rem;color:rgba(255,255,255,.8);max-width:360px;}
+.rsbox{font-family:'Press Start 2P',monospace;font-size:.75rem;
+  background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);
+  border-radius:7px;padding:11px 22px;margin:6px 0;}
+.rsbox span{color:var(--teal);font-size:1rem;}
+.rbrow{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;margin-top:7px;}
+
+/* ─── HOW TO PLAY ─── */
+#howto-screen{background:#07111C;padding:22px;gap:10px;}
+
+/* ─── BACKGROUNDS ─── */
+.bg-kekaha{background:linear-gradient(180deg,#87CEEB 0%,#B0E2FF 38%,#C2D89A 38%,#8DB86B 70%,#6B9E4F 100%);}
+.bg-waimea{background:linear-gradient(180deg,#D4763B 0%,#E8956B 32%,#C4975A 42%,#A0522D 65%,#7A3B1E 100%);}
+.bg-kapaa{background:linear-gradient(180deg,#4a9eda 0%,#87CEEB 30%,#2d7a4a 45%,#4CAF50 62%,#388E3C 100%);}
+.bg-resort{background:linear-gradient(180deg,#1a8fbf 0%,#2eb8e0 22%,#e8c97a 22%,#f5dfa0 38%,#3a9a5c 38%,#2d7a4a 100%);}
+.bg-restaurant{background:linear-gradient(180deg,#2a1a10 0%,#4a2a18 22%,#c8a96a 22%,#e0c080 38%,#3a7a3a 38%,#2a5a2a 100%);}
+/* Beach levels — ocean colours */
+.bg-poipu-beach{background:linear-gradient(180deg,#1565C0 0%,#1976D2 18%,#42A5F5 18%,#64B5F6 30%,#F9D45A 30%,#F9D45A 42%,#5D8A3C 42%,#4a7a30 100%);}
+.bg-brennecke{background:linear-gradient(180deg,#0D47A1 0%,#1565C0 20%,#2196F3 20%,#64B5F6 32%,#F5D76E 32%,#EAC85A 43%,#6B9E4F 43%,#4d7a38 100%);}
+.bg-salt-pond{background:linear-gradient(180deg,#1a6b9e 0%,#2196F3 22%,#4FC3F7 22%,#B3E5FC 33%,#F5C842 33%,#E8B83A 43%,#7CB342 43%,#558B2F 100%);}
+.bg-lydgate{background:linear-gradient(180deg,#1B5E20 0%,#2E7D32 15%,#1976D2 15%,#42A5F5 28%,#F5D76E 28%,#F0C030 40%,#5a8f3a 40%,#3d6b28 100%);}
+.bg-hanalei-beach{background:linear-gradient(180deg,#1A237E 0%,#283593 18%,#3F51B5 18%,#7986CB 30%,#E8D45A 30%,#DCC84E 42%,#2E7D32 42%,#1B5E20 100%);}
+.bg-kalapaki{background:linear-gradient(180deg,#01579B 0%,#0277BD 20%,#039BE5 20%,#4FC3F7 32%,#FFF176 32%,#FFD740 43%,#558B2F 43%,#33691E 100%);}
+.bg-bonus-sunset{background:linear-gradient(180deg,#FF6B35 0%,#FF9A5C 20%,#FFD93D 40%,#FF6B35 60%,#2d1a0a 100%);}
+.bg-bonus-night{background:radial-gradient(ellipse at 50% 0%,#1a0a2e 0%,#07111C 100%);}
+.bg-airport{background:linear-gradient(180deg,#b0cce0 0%,#d5e8f5 30%,#808080 30%,#a0a0a0 45%,#606060 45%,#404040 100%);}
+.bg-lihue{background:linear-gradient(180deg,#6BB5D4 0%,#9ECFE8 30%,#5A8F3A 45%,#7AB040 60%,#4A7A2A 100%);}
+
+/* KT in-game watermark */
+.kt-wm{position:fixed;bottom:38px;left:10px;font-family:'Press Start 2P',monospace;
+  font-size:.4rem;color:rgba(255,217,61,.2);pointer-events:none;z-index:5;letter-spacing:2px;}
+
+/* ═══ MASCOT & SPRITE ═══ */
+.mascot-wrap{
+  margin:2px auto 4px;cursor:default;
+  animation:mascotBob 1.1s ease-in-out infinite;
+  display:block;width:120px;
+}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+
+/* In-game rooster sprite container */
+.rooster{
+  position:absolute;cursor:pointer;pointer-events:auto;z-index:10;
+  will-change:transform;width:52px;height:64px;
+  filter:drop-shadow(2px 3px 5px rgba(0,0,0,.7));
+}
+.rooster.caught{animation:spin .38s forwards;pointer-events:none;}
+.rooster.fleeing{animation:flee .3s forwards;pointer-events:none;}
+.rooster.bonus-bird svg .shirt-fill{fill:#FF8F00;}
+.rooster.bonus-bird svg .shirt-dark{fill:#E65100;}
+.rooster.bonus-bird{filter:drop-shadow(0 0 8px rgba(255,215,0,.9)) drop-shadow(2px 3px 5px rgba(0,0,0,.7));}
+</style>
+</head>
+<body>
+
+<!-- ═══ TITLE ═══ -->
+<div id="title-screen" class="screen">
+  <div class="marquee-lights" id="marquee"></div>
+  <div class="kt-brand-hdr">
+    <div class="kt-name">🌺 KAUAI TODAY 🌺</div>
+    <div class="kt-divider"></div>
+    <div class="kt-presents">P R E S E N T S</div>
+  </div>
+  <div class="pixel-title">ROOSTER<br>ROUNDUP</div>
+
+  <!-- KT Dude Mascot SVG -->
+  <div class="mascot-wrap" onclick="SFX.coin()">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" width="120" height="150">
+      <!-- Comb spikes -->
+      <ellipse cx="49" cy="18" rx="7" ry="12" fill="#e53935"/>
+      <ellipse cx="60" cy="12" rx="8" ry="15" fill="#e53935"/>
+      <ellipse cx="71" cy="18" rx="7" ry="12" fill="#e53935"/>
+      <ellipse cx="57" cy="10" rx="4" ry="7" fill="#FF5252" opacity=".6"/>
+      <!-- Neck -->
+      <rect x="48" y="78" width="24" height="18" rx="5" fill="#8B4513"/>
+      <!-- Body / Hawaiian shirt -->
+      <rect x="28" y="88" width="64" height="52" rx="12" fill="#00897B"/>
+      <!-- Shirt hibiscus dots -->
+      <circle cx="43" cy="100" r="5" fill="#FF6B35" opacity=".75"/>
+      <circle cx="43" cy="100" r="2.5" fill="#FFD93D" opacity=".7"/>
+      <circle cx="60" cy="96" r="5" fill="#e53935" opacity=".7"/>
+      <circle cx="77" cy="100" r="5" fill="#FF6B35" opacity=".75"/>
+      <circle cx="77" cy="100" r="2.5" fill="#FFD93D" opacity=".7"/>
+      <circle cx="38" cy="118" r="4" fill="#e53935" opacity=".65"/>
+      <circle cx="60" cy="122" r="5" fill="#FF6B35" opacity=".7"/>
+      <circle cx="82" cy="118" r="4" fill="#e53935" opacity=".65"/>
+      <!-- Shirt collar V -->
+      <polygon points="50,88 60,104 70,88" fill="#004D40"/>
+      <!-- Button line -->
+      <line x1="60" y1="104" x2="60" y2="140" stroke="#004D40" stroke-width="2"/>
+      <circle cx="60" cy="112" r="2.5" fill="#003D30"/>
+      <circle cx="60" cy="124" r="2.5" fill="#003D30"/>
+      <!-- KAUAI TODAY shirt text -->
+      <text x="60" y="137" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#FFD700" opacity=".85" font-weight="bold">KAUAI TODAY</text>
+      <!-- Arms -->
+      <ellipse cx="20" cy="108" rx="10" ry="18" fill="#8B4513" transform="rotate(-12,20,108)"/>
+      <ellipse cx="20" cy="126" rx="11" ry="9" fill="#A0522D"/>
+      <ellipse cx="20" cy="122" rx="10" ry="5" fill="#8B4513"/>
+      <rect x="12" y="119" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <rect x="19" y="118" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <rect x="26" y="119" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <ellipse cx="100" cy="108" rx="10" ry="18" fill="#8B4513" transform="rotate(12,100,108)"/>
+      <ellipse cx="100" cy="126" rx="11" ry="9" fill="#A0522D"/>
+      <ellipse cx="100" cy="122" rx="10" ry="5" fill="#8B4513"/>
+      <rect x="83" y="119" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <rect x="90" y="118" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <rect x="97" y="119" width="5" height="3.5" rx="1.5" fill="#FFD700"/>
+      <!-- Bracelets -->
+      <rect x="11" y="114" width="18" height="5" rx="2" fill="#FFD700"/>
+      <rect x="91" y="114" width="18" height="5" rx="2" fill="#FFD700"/>
+      <!-- Gold chain arc -->
+      <path d="M38,92 Q60,112 82,92" stroke="#FFD700" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="38" cy="92" r="3" fill="#FFD700"/>
+      <circle cx="50" cy="103" r="3" fill="#FFD700"/>
+      <circle cx="60" cy="107" r="3" fill="#FFD700"/>
+      <circle cx="70" cy="103" r="3" fill="#FFD700"/>
+      <circle cx="82" cy="92" r="3" fill="#FFD700"/>
+      <!-- Pendant -->
+      <circle cx="60" cy="114" r="7" fill="#FFD700" stroke="#B8860B" stroke-width="1.5"/>
+      <circle cx="60" cy="114" r="5" fill="#FF8F00"/>
+      <circle cx="59" cy="112" r="1.5" fill="#3E2723"/>
+      <circle cx="62" cy="112" r="1.5" fill="#3E2723"/>
+      <path d="M58,116 Q60,118 63,116" stroke="#3E2723" stroke-width="1" fill="none"/>
+      <!-- HEAD -->
+      <ellipse cx="60" cy="58" rx="38" ry="37" fill="#8B4513"/>
+      <ellipse cx="50" cy="46" rx="16" ry="18" fill="#A0522D" opacity=".45"/>
+      <!-- Wattle -->
+      <ellipse cx="56" cy="82" rx="6" ry="8" fill="#c62828"/>
+      <ellipse cx="64" cy="83" rx="5" ry="7" fill="#c62828"/>
+      <!-- LEFT EYE -->
+      <circle cx="46" cy="54" r="11" fill="white"/>
+      <circle cx="49" cy="55" r="7" fill="#2d1a0a"/>
+      <circle cx="50" cy="56" r="4" fill="#111"/>
+      <circle cx="46" cy="51" r="2.5" fill="white"/>
+      <circle cx="48" cy="59" r="1.2" fill="white" opacity=".6"/>
+      <circle cx="46" cy="54" r="11" fill="none" stroke="#3E2723" stroke-width="2"/>
+      <!-- RIGHT EYE -->
+      <circle cx="74" cy="54" r="11" fill="white"/>
+      <circle cx="71" cy="55" r="7" fill="#2d1a0a"/>
+      <circle cx="70" cy="56" r="4" fill="#111"/>
+      <circle cx="74" cy="51" r="2.5" fill="white"/>
+      <circle cx="72" cy="59" r="1.2" fill="white" opacity=".6"/>
+      <circle cx="74" cy="54" r="11" fill="none" stroke="#3E2723" stroke-width="2"/>
+      <!-- BEAK -->
+      <path d="M52,70 Q60,63 68,70 Q65,78 60,81 Q55,78 52,70Z" fill="#F57F17"/>
+      <path d="M52,70 Q60,63 68,70 Q60,67 52,70Z" fill="#E65100"/>
+      <path d="M55,73 Q60,72 65,73" stroke="#BF360C" stroke-width="1.5" fill="none"/>
+      <!-- GRILLZ -->
+      <rect x="50" y="76" width="20" height="6" rx="2" fill="#FFD700"/>
+      <line x1="54" y1="76" x2="54" y2="82" stroke="#B8860B" stroke-width="1"/>
+      <line x1="57.5" y1="76" x2="57.5" y2="82" stroke="#B8860B" stroke-width="1"/>
+      <line x1="60" y1="76" x2="60" y2="82" stroke="#B8860B" stroke-width="1"/>
+      <line x1="62.5" y1="76" x2="62.5" y2="82" stroke="#B8860B" stroke-width="1"/>
+      <line x1="66" y1="76" x2="66" y2="82" stroke="#B8860B" stroke-width="1"/>
+      <rect x="51" y="77" width="18" height="2" rx="1" fill="#FFEE58" opacity=".65"/>
+      <!-- Diamond sparkle on grillz -->
+      <polygon points="52,77 53,79 52,81 51,79" fill="#E0F7FA" opacity=".95"/>
+      <polygon points="55.5,77 56.5,79 55.5,81 54.5,79" fill="#E0F7FA" opacity=".85"/>
+      <polygon points="63.5,77 64.5,79 63.5,81 62.5,79" fill="#E0F7FA" opacity=".85"/>
+      <polygon points="67,77 68,79 67,81 66,79" fill="#E0F7FA" opacity=".95"/>
+    </svg>
+    <div style="font-family:'Press Start 2P',monospace;font-size:.38rem;color:rgba(255,215,0,.7);margin-top:2px;letter-spacing:1px;animation:blink 1.4s step-end infinite;text-align:center;">TAP ME!</div>
+  </div>
+  <p style="font-family:'Boogaloo',cursive;color:rgba(255,255,255,.58);margin-bottom:14px;font-size:.98rem;text-align:center;max-width:320px;line-height:1.5;">
+    Kauai's roosters are invading beaches,<br>resorts &amp; the airport — round 'em up!
+  </p>
+  <button class="btn btn-primary" onclick="showLevelSelect()">INSERT COIN 🪙</button>
+  <div style="margin-top:11px;">
+    <button class="btn btn-secondary" style="font-size:.48rem;padding:8px 15px;" onclick="showHowTo()">HOW TO PLAY</button>
+  </div>
+</div>
+
+<!-- ═══ LEVEL SELECT ═══ -->
+<div id="level-screen" class="screen hidden">
+  <div class="page-brand-bar">
+    <span style="font-size:1.4rem;filter:drop-shadow(0 0 4px rgba(255,215,0,.5));">🐓</span>
+    <div><div class="pbb-name">KAUAI TODAY</div><div class="pbb-sub">ROOSTER ROUNDUP</div></div>
+    <span style="font-size:1.4rem;filter:drop-shadow(0 0 4px rgba(255,215,0,.5));">🐓</span>
+  </div>
+  <h2>🗺 SELECT STAGE</h2>
+  <p style="font-family:'Boogaloo',cursive;color:rgba(255,255,255,.4);font-size:.82rem;margin-bottom:5px;">Complete stages to unlock the next</p>
+  <div class="levels-grid" id="levels-grid"></div>
+  <button class="btn btn-secondary" style="margin-top:9px;font-size:.52rem;padding:9px 20px;margin-bottom:36px;" onclick="showTitle()">◀ BACK</button>
+</div>
+
+<!-- ═══ HOW TO PLAY ═══ -->
+<div id="howto-screen" class="screen hidden">
+  <div class="page-brand-bar">
+    <span style="font-size:1.1rem;">🌺</span>
+    <div><div class="pbb-name">KAUAI TODAY</div><div class="pbb-sub">ROOSTER ROUNDUP</div></div>
+    <span style="font-size:1.1rem;">🌺</span>
+  </div>
+  <div style="font-family:'Press Start 2P',monospace;font-size:.95rem;color:var(--sun);margin-bottom:4px;">HOW TO PLAY</div>
+  <div style="font-family:'Boogaloo',cursive;font-size:1rem;color:#fff;max-width:360px;line-height:1.85;text-align:center;">
+    🐓 TAP roosters to cage them<br>
+    ⏱ Beat the clock<br>
+    🔥 Chain-tap for COMBO multipliers<br>
+    🌟 Rare bonus birds = extra points<br>
+    ⚠️ Miss-tap = <span style="color:var(--coral);">-10 pts + combo reset!</span><br>
+    🏖 Beach levels: lifeguard 🏄 bonus birds!<br>
+    🎰 Bonus rounds = 2x–3x points<br>
+    🏆 3 stars per stage
+  </div>
+  <div style="font-family:'Press Start 2P',monospace;font-size:.55rem;color:var(--teal);text-align:center;margin-top:4px;">
+    UNLOCK BONUS ROUNDS<br>by clearing main stages!
+  </div>
+  <button class="btn btn-primary" style="margin-top:8px;margin-bottom:38px;" onclick="showLevelSelect()">PLAY!</button>
+</div>
+
+<!-- ═══ GAME ═══ -->
+<div id="game-screen" class="screen hidden">
+  <div id="game-wrap">
+    <canvas id="bg-layer"></canvas>
+    <div id="sprite-layer"></div>
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hb hb-brand">🌺 KAUAI TODAY</div>
+      <div class="hb hb-score" id="hud-score">🏆 0</div>
+      <div class="hb hb-timer" id="hud-timer">⏱ 30</div>
+    </div>
+    <button id="pause-btn" onclick="togglePause()">⏸</button>
+    <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
+    <div id="hud-level"></div>
+    <!-- Level intro message -->
+    <div id="level-intro"><div id="level-intro-text"></div></div>
+    <div id="combo-display">🔥 COMBO x2!</div>
+    <div id="miss-count"></div>
+    <!-- Cage bar -->
+    <div id="cage-bar">
+      <div class="cage-label" id="cage-label">CAGED: 0/0</div>
+      <div class="cage-slots" id="cage-slots"></div>
+    </div>
+    <!-- Lifeguard warning -->
+    <div id="lg-warning">🚨 LIFEGUARD ON DUTY! 🚨</div>
+    <!-- Pause -->
+    <div id="pause-overlay" class="hidden">
+      <h2>⏸ PAUSED</h2>
+      <button class="btn btn-primary" onclick="resumeGame()">RESUME</button>
+      <button class="btn btn-secondary" onclick="showLevelSelect()">QUIT</button>
+    </div>
+  </div>
+  <!-- Bonus intro -->
+  <div id="bonus-intro" class="hidden">
+    <div class="bonus-flash" id="bonus-flash-text">⭐ BONUS ROUND! ⭐</div>
+    <div class="bonus-sub" id="bonus-sub">Catch every rooster for MEGA POINTS!</div>
+    <div class="bonus-cd" id="bonus-cd">3</div>
+  </div>
+  <div class="kt-wm">KAUAI TODAY</div>
+</div>
+
+<!-- ═══ RESULT ═══ -->
+<div id="result-screen" class="screen hidden">
+  <div class="page-brand-bar">
+    <span style="font-size:1.1rem;">🏆</span>
+    <div><div class="pbb-name">KAUAI TODAY</div><div class="pbb-sub">ROOSTER ROUNDUP</div></div>
+    <span style="font-size:1.1rem;">🏆</span>
+  </div>
+  <div id="result-title">STAGE CLEAR!</div>
+  <div id="new-record">🏆 NEW RECORD! 🏆</div>
+  <div id="result-roosters">🐓🐓🐓</div>
+  <div id="result-stars">⭐⭐⭐</div>
+  <p id="result-msg">Great catch!</p>
+  <div class="rsbox">SCORE: <span id="result-score">0</span><br>
+    <small style="color:rgba(255,255,255,.45);font-size:.52rem;">BEST: <span id="result-best">0</span></small>
+  </div>
+  <div class="rbrow">
+    <button class="btn btn-primary" onclick="retryLevel()">🔄 RETRY</button>
+    <button class="btn btn-secondary" onclick="showLevelSelect()">🗺 LEVELS</button>
+    <button class="btn btn-teal" id="btn-next" onclick="nextLevel()">NEXT ▶</button>
+  </div>
+</div>
+
+<!-- ═══ GLOBAL BRAND FOOTER ═══ -->
+<div class="brand-footer">
+  <div class="bf-logo">🌺 KAUAI TODAY<span>ROOSTER ROUNDUP</span></div>
+  <div class="bf-handle">@KauaiToday</div>
+  <div class="bf-copy">©2026</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  AUDIO ENGINE
+// ═══════════════════════════════════════════
+let actx = null;
+function getActx(){
+  if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended') actx.resume();
+  return actx;
+}
+function tone(f,t,dur,vol=0.28,f0=null,f1=null){
+  try{
+    const c=getActx(), o=c.createOscillator(), g=c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type=t; const now=c.currentTime;
+    if(f0&&f1){o.frequency.setValueAtTime(f0,now);o.frequency.exponentialRampToValueAtTime(f1,now+dur);}
+    else o.frequency.setValueAtTime(f,now);
+    g.gain.setValueAtTime(vol,now); g.gain.exponentialRampToValueAtTime(0.001,now+dur);
+    o.start(now); o.stop(now+dur);
+  }catch(e){}
+}
+function chord(fs,t,dur,vol=0.2){fs.forEach(f=>tone(f,t,dur,vol/fs.length));}
+const SFX={
+  catch:()=>{tone(880,'square',.08,.3);setTimeout(()=>tone(1320,'square',.08,.3),80);setTimeout(()=>tone(1760,'square',.12,.35),160);},
+  miss:()=>tone(0,'sawtooth',.18,.22,320,70),
+  combo:(n)=>{const ns=[523,659,784,1047,1319],i=Math.min(n-2,4);tone(ns[i],'square',.18,.35);setTimeout(()=>tone(ns[i]*1.25,'square',.12,.3),100);},
+  bonusStart:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,'square',.15,.35),i*100)),
+  levelClear:()=>[523,659,784,1047,784,1047,1319,1047,1319,1568].forEach((f,i)=>setTimeout(()=>tone(f,'square',.18,.4),i*80)),
+  levelFail:()=>[440,392,349,330,294,262].forEach((f,i)=>setTimeout(()=>tone(f,'sawtooth',.12,.25),i*90)),
+  bonusClear:()=>{[523,523,523,659,784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>tone(f,'square',.2,.45),i*65));setTimeout(()=>chord([523,659,784,1047],'square',.4,.5),600);},
+  coin:()=>{tone(1047,'square',.05,.3);setTimeout(()=>tone(1319,'square',.08,.3),60);},
+  squawk:()=>tone(0,'sawtooth',.06,.18,700,180),
+  tick:()=>tone(880,'square',.04,.15),
+  urgentTick:()=>{tone(1300,'square',.06,.22);tone(650,'square',.04,.1);},
+  lifeguard:()=>[880,1047,880,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,'square',.06,.25),i*70)),
+  newRecord:()=>{[784,1047,1319,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,'square',.12,.4),i*70));},
+};
+
+// ── BACKGROUND MUSIC ──
+let bgmInterval=null, bgmStep=0;
+const BGM_NOTES=[262,330,392,523,392,330,262,196,247,330,392,523,330,262];
+const BGM_BASS =[131,131,131,131,131,131,131,98, 123,123,123,123,123,131];
+function startBGM(){
+  stopBGM(); bgmStep=0;
+  bgmInterval=setInterval(()=>{
+    if(paused)return;
+    const i=bgmStep%BGM_NOTES.length;
+    tone(BGM_NOTES[i],'square',.18,.08);
+    tone(BGM_BASS[i],'square',.18,.06);
+    bgmStep++;
+  },200);
+}
+function stopBGM(){clearInterval(bgmInterval);bgmInterval=null;}
+
+// ── SCREEN SHAKE ──
+function screenShake(){
+  const g=document.getElementById('game-wrap');
+  g.style.transition='transform .05s';
+  const shakes=[[4,-3],[,-5],[-4,3],[2,-4],[0,0]];
+  shakes.forEach(([x,y],i)=>setTimeout(()=>{g.style.transform=i===4?'':'translate('+x+'px,'+y+'px)';},i*50));
+}
+
+// ═══════════════════════════════════════════
+//  LEVEL DATA
+// ═══════════════════════════════════════════
+// Kauai lifeguard beaches: Poipu Beach Park, Brennecke's, Salt Pond, Lydgate, Hanalei Bay, Kalapaki
+const LEVELS = [
+  // ── TOWN LEVELS ──
+  {id:0, name:'KEKAHA', emoji:'🏖', desc:'West-side cane fields. Easy start.',
+   bg:'bg-kekaha', diff:'easy', isBonus:false,
+   time:32, maxOn:4, target:8, speed:0.9,
+   bEmoji:'🦚', bChance:.1, bPts:25},
+
+  {id:1, name:'WAIMEA', emoji:'🌋', desc:'Canyon town birds. Getting feisty!',
+   bg:'bg-waimea', diff:'easy', isBonus:false,
+   time:30, maxOn:5, target:10, speed:1.25,
+   bEmoji:'🦚', bChance:.14, bPts:25},
+
+  {id:2, name:"KAPA'A", emoji:'🏘', desc:'Tourist town madness. Medium pace.',
+   bg:'bg-kapaa', diff:'medium', isBonus:false,
+   time:28, maxOn:6, target:12, speed:1.55,
+   bEmoji:'🦜', bChance:.18, bPts:30},
+
+  // ── BEACH LEVELS (lifeguard beaches) ──
+  {id:3, name:"POIPŪ\nBEACH", emoji:'🏄', desc:"Lifeguard on duty! Roosters on the sand.",
+   bg:'bg-poipu-beach', diff:'beach', isBonus:false, isBeach:true, lgBeach:"Poipū Beach Park",
+   time:28, maxOn:6, target:12, speed:1.65,
+   bEmoji:'🏄', bChance:.22, bPts:40,
+   specialMsg:"Clear the beach before the lifeguard whistles!"},
+
+  {id:4, name:"BRENNECKE'S\nBEACH", emoji:'🌊', desc:"Bodysurfers & roosters! Wild combo.",
+   bg:'bg-brennecke', diff:'beach', isBonus:false, isBeach:true, lgBeach:"Brennecke's Beach",
+   time:27, maxOn:7, target:13, speed:1.8,
+   bEmoji:'🏄', bChance:.24, bPts:40,
+   specialMsg:"Roosters vs bodysurfers — YOU decide!"},
+
+  {id:5, name:"RESORT\nINVASION", emoji:'🏨', desc:"Grand Hyatt pool deck chaos!",
+   bg:'bg-resort', diff:'medium', isBonus:false, isSpecial:'resort',
+   time:27, maxOn:7, target:13, speed:1.75,
+   bEmoji:'🍹', bChance:.22, bPts:35,
+   specialMsg:"Off the pool deck NOW!"},
+
+  // ── BONUS ROUND 1 ──
+  {id:6, name:"BONUS!\nSUNSET RUN", emoji:'⭐', desc:"2X points! Sunset dash!",
+   bg:'bg-bonus-sunset', diff:'bonus', isBonus:true,
+   time:22, maxOn:7, target:14, speed:2.1,
+   bEmoji:'🌺', bChance:.38, bPts:50, mult:2,
+   specialMsg:"DOUBLE POINTS — GO!"},
+
+  {id:7, name:"SALT POND\nBEACH", emoji:'🧂', desc:"Lifeguard beach near Hanapepe!",
+   bg:'bg-salt-pond', diff:'beach', isBonus:false, isBeach:true, lgBeach:"Salt Pond Beach Park",
+   time:27, maxOn:7, target:14, speed:1.9,
+   bEmoji:'🦀', bChance:.26, bPts:45,
+   specialMsg:"Watch the salt ponds — and the roosters!"},
+
+  {id:8, name:"LYDGATE\nBEACH", emoji:'🐟', desc:"Family beach by Wailua. Rock pools!",
+   bg:'bg-lydgate', diff:'beach', isBonus:false, isBeach:true, lgBeach:"Lydgate Beach Park",
+   time:26, maxOn:8, target:15, speed:2.0,
+   bEmoji:'🐠', bChance:.28, bPts:45,
+   specialMsg:"Keep the rock pools rooster-free!"},
+
+  {id:9, name:"RESTAURANT\nCRASHERS", emoji:'🍽', desc:"Roosters storming the restaurant!",
+   bg:'bg-restaurant', diff:'hard', isBonus:false, isSpecial:'restaurant',
+   time:25, maxOn:8, target:15, speed:2.1,
+   bEmoji:'🍗', bChance:.26, bPts:40,
+   specialMsg:"OFF the tables — NOW!"},
+
+  {id:10, name:"HANALEI\nBAY BEACH", emoji:'🌿', desc:"North Shore lifeguard beach!",
+   bg:'bg-hanalei-beach', diff:'beach', isBonus:false, isBeach:true, lgBeach:"Hanalei Bay Beach",
+   time:25, maxOn:9, target:16, speed:2.25,
+   bEmoji:'🤙', bChance:.3, bPts:50,
+   specialMsg:"Na Pali wind makes 'em fast!"},
+
+  {id:11, name:"KALAPAKI\nBEACH", emoji:'⚓', desc:"Nawiliwili Harbor beach — hectic!",
+   bg:'bg-kalapaki', diff:'hard', isBonus:false, isBeach:true, lgBeach:"Kalapaki Beach",
+   time:24, maxOn:9, target:16, speed:2.4,
+   bEmoji:'⚓', bChance:.3, bPts:50,
+   specialMsg:"Cruise ship just docked — extra chaos!"},
+
+  // ── BONUS ROUND 2 ──
+  {id:12, name:"BONUS!\nMIDNIGHT RAID", emoji:'🌙', desc:"3X points — ALL roosters at once!",
+   bg:'bg-bonus-night', diff:'bonus', isBonus:true,
+   time:25, maxOn:12, target:20, speed:2.9,
+   bEmoji:'⭐', bChance:.5, bPts:75, mult:3,
+   specialMsg:"3X POINTS — GO GO GO!"},
+
+  // ── FINALE ──
+  {id:13, name:"LIH\nAIRPORT", emoji:'✈', desc:"FINAL STAGE — tarmac mayhem!",
+   bg:'bg-airport', diff:'wild', isBonus:false, isSpecial:'airport',
+   time:22, maxOn:11, target:20, speed:3.1,
+   bEmoji:'🧳', bChance:.35, bPts:55,
+   specialMsg:"CLEAR THE RUNWAY!!!"},
+];
+
+// ═══════════════════════════════════════════
+//  PERSISTENCE
+// ═══════════════════════════════════════════
+let unlocked = JSON.parse(localStorage.getItem('kt3_unlocked')||'[0]');
+let hiScores  = JSON.parse(localStorage.getItem('kt3_hi')||'{}');
+function save(){
+  localStorage.setItem('kt3_unlocked',JSON.stringify(unlocked));
+  localStorage.setItem('kt3_hi',JSON.stringify(hiScores));
+}
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let cur=null, score=0, caught=0, misses=0, combo=0, comboTmr=null;
+let timeLeft=30, gameActive=false, paused=false;
+let timerIv=null, spawnIv=null, isBonusRound=false;
+let lastMissTime=0;
+
+// ═══════════════════════════════════════════
+//  MARQUEE
+// ═══════════════════════════════════════════
+(function(){const m=document.getElementById('marquee');for(let i=0;i<20;i++){const d=document.createElement('div');d.className='light';d.style.animationDelay=(i*.09)+'s';m.appendChild(d);}})();
+
+// ═══════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function showTitle(){stopGame();showScreen('title-screen');}
+function showHowTo(){SFX.coin();showScreen('howto-screen');}
+function showLevelSelect(){stopGame();buildGrid();showScreen('level-screen');}
+
+// ═══════════════════════════════════════════
+//  GRID
+// ═══════════════════════════════════════════
+function starsFor(idx){
+  const hs=hiScores[idx]; if(!hs)return'☆☆☆';
+  const lv=LEVELS[idx], max=lv.target*16*(lv.mult||1), pct=hs/max;
+  return pct>=.82?'⭐⭐⭐':pct>=.52?'⭐⭐☆':pct>=.25?'⭐☆☆':'☆☆☆';
+}
+function buildGrid(){
+  const g=document.getElementById('levels-grid'); g.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const locked=!unlocked.includes(i);
+    const dc={easy:'d-easy',medium:'d-med',hard:'d-hard',wild:'d-wild',bonus:'d-bonus',beach:'d-beach'}[lv.diff];
+    const extraClass=lv.isBonus?' bonus-card':lv.isBeach?' beach-card':'';
+    const c=document.createElement('div');
+    c.className='lcard'+extraClass+(locked?' locked':'');
+    const best=hiScores[i]?`<div style="font-family:'Press Start 2P',monospace;font-size:.38rem;color:rgba(0,229,204,.7);margin-top:2px;">BEST: ${hiScores[i]}</div>`:'';
+    c.innerHTML=`<span class="diff-badge ${dc}">${lv.diff}</span>
+      <span class="lc-emoji">${locked?'🔒':lv.emoji}</span>
+      <div class="lc-name">${lv.name.replace('\n','<br>')}</div>
+      <div class="lc-desc">${locked?'Complete previous stage':lv.desc}</div>
+      <div class="lc-stars">${starsFor(i)}</div>${best}`;
+    if(!locked) c.addEventListener('click',()=>{SFX.coin();startLevel(i);});
+    g.appendChild(c);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  START LEVEL
+// ═══════════════════════════════════════════
+function startLevel(idx){
+  cur=LEVELS[idx]; isBonusRound=cur.isBonus;
+  score=0; caught=0; misses=0; combo=0; timeLeft=cur.time;
+  gameActive=false; paused=false;
+  showScreen('game-screen');
+
+  // Background
+  const wrap=document.getElementById('game-wrap');
+  wrap.className=''; wrap.classList.add(cur.bg);
+
+  // Canvas
+  const cv=document.getElementById('bg-layer');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  drawScene(cv,cur);
+
+  // Sprites reset
+  document.getElementById('sprite-layer').innerHTML='';
+
+  // HUD
+  document.getElementById('hud-timer').classList.remove('urgent');
+  document.getElementById('combo-display').classList.remove('show');
+  document.getElementById('miss-count').textContent='';
+  buildCageSlots();
+  updateHUD();
+
+  document.getElementById('pause-overlay').classList.add('hidden');
+  document.getElementById('lg-warning').classList.remove('show');
+  document.getElementById('new-record').classList.remove('show');
+  // Reset timer bar
+  const tb=document.getElementById('timer-bar');
+  tb.style.transition='none'; tb.style.width='100%'; tb.classList.remove('low');
+  document.onkeydown=e=>{if(e.code==='Escape')togglePause();};
+
+  if(isBonusRound) showBonusIntro(cur,()=>beginPlay());
+  else{
+    // Show special level message briefly
+    if(cur.specialMsg){
+      const li=document.getElementById('level-intro');
+      document.getElementById('level-intro-text').textContent=cur.specialMsg;
+      li.classList.add('show');
+      setTimeout(()=>li.classList.remove('show'),2000);
+    }
+    beginPlay();
+  }
+}
+
+// ═══════════════════════════════════════════
+//  PLAY
+// ═══════════════════════════════════════════
+function beginPlay(){
+  gameActive=true;
+  startBGM();
+  for(let i=0;i<cur.maxOn;i++) setTimeout(()=>spawnRooster(),i*250);
+
+  // Animate timer bar
+  const tb=document.getElementById('timer-bar');
+  requestAnimationFrame(()=>{
+    tb.style.transition=`width ${cur.time}s linear`;
+    tb.style.width='0%';
+  });
+
+  timerIv=setInterval(()=>{
+    if(paused)return;
+    timeLeft--;
+    updateHUD();
+    if(timeLeft<=5){
+      document.getElementById('hud-timer').classList.add('urgent');
+      tb.classList.add('low');
+      SFX.urgentTick();
+    } else if(timeLeft<=10) SFX.tick();
+    if(timeLeft<=0) endGame(false);
+  },1000);
+
+  spawnIv=setInterval(()=>{
+    if(paused||!gameActive)return;
+    const alive=document.querySelectorAll('#sprite-layer .rooster:not(.caught):not(.fleeing)').length;
+    if(alive<cur.maxOn) spawnRooster();
+  },650);
+
+  // ── MISS PENALTY: use closest() to handle SVG child element clicks ──
+  const wrap=document.getElementById('game-wrap');
+  if(wrap._mc){wrap.removeEventListener('click',wrap._mc);wrap.removeEventListener('touchstart',wrap._mt);}
+  wrap._mc=e=>{
+    if(!gameActive||paused)return;
+    if(e.target.closest('.rooster'))return; // fix: check ancestors
+    missAt(e.clientX,e.clientY);
+  };
+  wrap._mt=e=>{
+    if(!gameActive||paused)return;
+    if(e.target.closest('.rooster'))return;
+    if(e.cancelable)e.preventDefault();
+    missAt(e.touches[0].clientX,e.touches[0].clientY);
+  };
+  wrap.addEventListener('click',wrap._mc);
+  wrap.addEventListener('touchstart',wrap._mt,{passive:false});
+
+  // ── FLEE PROXIMITY: roosters run from your finger ──
+  wrap._mf=e=>{if(!gameActive||paused)return;fleeNearby(e.clientX,e.clientY);};
+  wrap._tf=e=>{if(!gameActive||paused)return;fleeNearby(e.touches[0].clientX,e.touches[0].clientY);};
+  wrap.addEventListener('mousemove',wrap._mf,{passive:true});
+  wrap.addEventListener('touchmove',wrap._tf,{passive:true});
+}
+
+function fleeNearby(mx,my){
+  document.querySelectorAll('#sprite-layer .rooster:not(.caught):not(.fleeing)').forEach(r=>{
+    const rx=parseFloat(r.style.left)+26, ry=parseFloat(r.style.top)+32;
+    const dist=Math.hypot(mx-rx,my-ry);
+    if(dist<90) r._scared=8; // frames of fear boost
+  });
+}
+
+// ═══════════════════════════════════════════
+//  BONUS INTRO
+// ═══════════════════════════════════════════
+function showBonusIntro(lv,cb){
+  const ov=document.getElementById('bonus-intro');
+  document.getElementById('bonus-flash-text').textContent=`⭐ ${lv.name.replace('\n',' ')} ⭐`;
+  document.getElementById('bonus-sub').textContent=(lv.specialMsg||'Catch every rooster!')+' ('+(lv.mult||1)+'X POINTS!)';
+  ov.classList.remove('hidden');
+  SFX.bonusStart();
+  let n=3; document.getElementById('bonus-cd').textContent=n;
+  const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);ov.classList.add('hidden');cb();}else{document.getElementById('bonus-cd').textContent=n;SFX.tick();}},1000);
+}
+
+// ═══════════════════════════════════════════
+//  BACKGROUND PAINTER
+// ═══════════════════════════════════════════
+function drawScene(cv,lv){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+
+  if(lv.isBeach){
+    drawBeachScene(ctx,W,H,lv);
+  } else if(lv.isSpecial==='resort'){
+    drawResortScene(ctx,W,H);
+  } else if(lv.isSpecial==='restaurant'){
+    drawRestaurantScene(ctx,W,H);
+  } else if(lv.isSpecial==='airport'){
+    drawAirportScene(ctx,W,H);
+  } else if(lv.isBonus && lv.bg==='bg-bonus-night'){
+    drawNightScene(ctx,W,H);
+  } else if(lv.isBonus){
+    drawSunsetScene(ctx,W,H);
+  } else {
+    drawTownScene(ctx,W,H,lv);
+  }
+
+  // KT brand
+  ctx.font='bold 11px monospace'; ctx.fillStyle='rgba(255,255,255,.15)';
+  ctx.fillText('KAUAI TODAY',10,H-44);
+}
+
+function drawBeachScene(ctx,W,H,lv){
+  // Wave lines
+  ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=3;
+  for(let i=0;i<4;i++){
+    const y=H*(0.2+i*0.028);
+    ctx.beginPath(); ctx.moveTo(0,y);
+    for(let x=0;x<W;x+=40) ctx.quadraticCurveTo(x+20,y-(8-i*1.5),x+40,y);
+    ctx.stroke();
+  }
+  // Lifeguard tower
+  drawLifeguardTower(ctx, W*0.85, H*0.38);
+  // Beach umbrella
+  drawBeachUmbrella(ctx, W*0.12, H*0.44, '#FF6B35');
+  drawBeachUmbrella(ctx, W*0.35, H*0.46, '#42A5F5');
+  // Palm
+  drawPalm(ctx, W*0.05, H*0.58, 0.85, 0.55);
+  drawPalm(ctx, W*0.95, H*0.55, -0.8, 0.5);
+  // Lifeguard buoy
+  drawBuoy(ctx, W*0.65, H*0.24);
+  // Beach label
+  if(lv.lgBeach){
+    ctx.font='bold 13px Boogaloo,sans-serif'; ctx.fillStyle='rgba(255,255,255,0.35)';
+    ctx.textAlign='center'; ctx.fillText(lv.lgBeach,W/2,H*0.42); ctx.textAlign='left';
+  }
+  // Sun
+  drawSun(ctx, W*0.15, H*0.1, 38);
+}
+
+function drawLifeguardTower(ctx,x,y){
+  // Legs
+  ctx.strokeStyle='rgba(200,120,40,0.7)'; ctx.lineWidth=5;
+  ctx.beginPath(); ctx.moveTo(x-18,y+60); ctx.lineTo(x,y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+18,y+60); ctx.lineTo(x,y); ctx.stroke();
+  // Platform
+  ctx.fillStyle='rgba(200,120,40,0.6)';
+  ctx.fillRect(x-24,y-8,48,10);
+  // Cabin
+  ctx.fillStyle='rgba(220,60,60,0.65)';
+  ctx.fillRect(x-18,y-38,36,30);
+  // Window
+  ctx.fillStyle='rgba(255,255,255,0.5)';
+  ctx.fillRect(x-9,y-32,18,16);
+  // Flag
+  ctx.strokeStyle='rgba(255,80,80,0.8)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(x+18,y-38); ctx.lineTo(x+18,y-58); ctx.stroke();
+  ctx.fillStyle='rgba(255,80,80,0.8)';
+  ctx.beginPath(); ctx.moveTo(x+18,y-58); ctx.lineTo(x+32,y-50); ctx.lineTo(x+18,y-44); ctx.closePath(); ctx.fill();
+  // Sign
+  ctx.font='bold 9px monospace'; ctx.fillStyle='rgba(255,255,255,0.7)';
+  ctx.textAlign='center'; ctx.fillText('LIFEGUARD',x,y+78); ctx.textAlign='left';
+}
+
+function drawBuoy(ctx,x,y){
+  ctx.fillStyle='rgba(255,80,80,0.55)';
+  ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.5)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(x,y-10); ctx.lineTo(x,y-22); ctx.stroke();
+}
+
+function drawBeachUmbrella(ctx,x,y,color){
+  ctx.fillStyle=color+'55'; ctx.strokeStyle=color+'99'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(x,y,32,Math.PI,0); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+50); ctx.stroke();
+  // Stripes
+  ctx.strokeStyle=color+'44'; ctx.lineWidth=1;
+  for(let a=200;a<=340;a+=30){
+    const r=a*Math.PI/180;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(r)*32,y+Math.sin(r)*32); ctx.stroke();
+  }
+}
+
+function drawResortScene(ctx,W,H){
+  // Pool
+  ctx.fillStyle='rgba(0,150,220,0.22)';
+  ctx.beginPath(); ctx.roundRect(W*.22,H*.25,W*.56,H*.18,12); ctx.fill();
+  ctx.strokeStyle='rgba(0,200,255,0.35)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.roundRect(W*.22,H*.25,W*.56,H*.18,12); ctx.stroke();
+  // Lane dividers
+  ctx.strokeStyle='rgba(255,200,0,0.25)'; ctx.lineWidth=2;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(W*(.22+i*.14),H*.25);ctx.lineTo(W*(.22+i*.14),H*.43);ctx.stroke();}
+  drawBeachUmbrella(ctx,W*.1,H*.4,'#FF8A65');
+  drawBeachUmbrella(ctx,W*.9,H*.38,'#42A5F5');
+  drawSun(ctx,W*.85,H*.1,36);
+  drawPalm(ctx,W*.04,H*.6,.85,.5);
+  drawPalm(ctx,W*.96,H*.58,-.8,.5);
+  // Lounge chairs
+  ctx.fillStyle='rgba(200,160,80,0.35)';
+  [[.28,.48],[.4,.5],[.52,.48],[.64,.5],[.76,.48]].forEach(([rx,ry])=>{
+    ctx.fillRect(W*rx,H*ry,W*.08,H*.04);
+  });
+}
+
+function drawRestaurantScene(ctx,W,H){
+  // Tables
+  [[.18,.38],[.5,.38],[.82,.38],[.18,.6],[.5,.6],[.82,.6]].forEach(([rx,ry])=>{
+    ctx.fillStyle='rgba(160,100,40,0.28)';
+    ctx.beginPath(); ctx.ellipse(W*rx,H*ry,42,26,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(200,140,60,0.3)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(W*rx,H*ry,42,26,0,0,Math.PI*2); ctx.stroke();
+    // Candle
+    ctx.fillStyle='rgba(255,240,200,0.4)'; ctx.fillRect(W*rx-3,H*ry-20,6,18);
+    ctx.fillStyle='rgba(255,160,40,0.6)'; ctx.beginPath(); ctx.ellipse(W*rx,H*ry-24,4,7,0,0,Math.PI*2); ctx.fill();
+  });
+  // Windows
+  ctx.fillStyle='rgba(255,220,100,0.15)';
+  [[.15,.12],[.45,.12],[.75,.12]].forEach(([rx,ry])=>{
+    ctx.fillRect(W*rx,H*ry,W*.12,H*.12);
+    ctx.strokeStyle='rgba(200,160,60,0.3)'; ctx.lineWidth=2;
+    ctx.strokeRect(W*rx,H*ry,W*.12,H*.12);
+  });
+  // Sign
+  ctx.font='bold 15px Boogaloo,sans-serif'; ctx.fillStyle='rgba(255,200,80,0.4)';
+  ctx.textAlign='center'; ctx.fillText('NO ROOSTERS ALLOWED',W/2,H*.08); ctx.textAlign='left';
+}
+
+function drawAirportScene(ctx,W,H){
+  // Runway stripes
+  ctx.fillStyle='rgba(255,255,255,0.2)';
+  for(let i=0;i<9;i++) ctx.fillRect(W*(.08+i*.1),H*.48,W*.065,10);
+  // Taxi lines
+  ctx.strokeStyle='rgba(255,220,0,0.3)'; ctx.lineWidth=3; ctx.setLineDash([20,15]);
+  ctx.beginPath(); ctx.moveTo(0,H*.52); ctx.lineTo(W,H*.52); ctx.stroke();
+  ctx.setLineDash([]);
+  // Plane silhouette
+  ctx.fillStyle='rgba(200,210,240,0.4)';
+  ctx.beginPath(); ctx.moveTo(W*.55,H*.15); ctx.lineTo(W*.85,H*.22); ctx.lineTo(W*.9,H*.28);
+  ctx.lineTo(W*.75,H*.26); ctx.lineTo(W*.55,H*.22); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W*.62,H*.18); ctx.lineTo(W*.57,H*.08); ctx.lineTo(W*.72,H*.18); ctx.closePath(); ctx.fill();
+  // Tower
+  ctx.fillStyle='rgba(160,160,140,0.45)'; ctx.fillRect(W*.08,H*.2,20,H*.3);
+  ctx.fillStyle='rgba(80,120,180,0.4)'; ctx.fillRect(W*.04,H*.2,28,24);
+  ctx.fillStyle='rgba(255,60,60,0.5)';
+  ctx.beginPath(); ctx.arc(W*.08+10,H*.2-8,5,0,Math.PI*2); ctx.fill();
+  // Warning cone
+  ctx.fillStyle='rgba(255,120,0,0.5)';
+  [[.25,.44],[.45,.44],[.65,.44]].forEach(([rx,ry])=>{
+    ctx.beginPath(); ctx.moveTo(W*rx,H*ry); ctx.lineTo(W*rx-8,H*(ry+.04)); ctx.lineTo(W*rx+8,H*(ry+.04)); ctx.closePath(); ctx.fill();
+  });
+}
+
+function drawNightScene(ctx,W,H){
+  // Stars
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  for(let i=0;i<70;i++){const x=Math.random()*W,y=Math.random()*H*.55,r=Math.random()*1.5+.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  // Moon
+  ctx.fillStyle='rgba(255,248,200,.75)'; ctx.beginPath(); ctx.arc(W*.82,H*.1,32,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(0,20,50,.65)'; ctx.beginPath(); ctx.arc(W*.88,H*.09,29,0,Math.PI*2); ctx.fill();
+  drawPalm(ctx,W*.05,H*.55,.85,.5); drawPalm(ctx,W*.95,H*.52,-.8,.5);
+}
+
+function drawSunsetScene(ctx,W,H){
+  // Sun
+  ctx.fillStyle='rgba(255,210,60,.55)'; ctx.beginPath(); ctx.arc(W*.5,H*.22,55,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,190,40,.2)'; ctx.lineWidth=4;
+  for(let a=0;a<360;a+=30){const r=a*Math.PI/180;ctx.beginPath();ctx.moveTo(W*.5+Math.cos(r)*60,H*.22+Math.sin(r)*60);ctx.lineTo(W*.5+Math.cos(r)*90,H*.22+Math.sin(r)*90);ctx.stroke();}
+  drawPalm(ctx,W*.06,H*.55,.85,.5); drawPalm(ctx,W*.95,H*.52,-.8,.5);
+}
+
+function drawTownScene(ctx,W,H,lv){
+  drawSun(ctx,lv.id===1?W*.12:W*.84,H*.1,36);
+  if(lv.id===1){
+    // Canyon walls
+    ctx.fillStyle='rgba(120,60,20,.3)';
+    ctx.beginPath(); ctx.moveTo(0,H*.5); ctx.lineTo(W*.22,H*.25); ctx.lineTo(W*.38,H*.5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W,H*.5); ctx.lineTo(W*.78,H*.28); ctx.lineTo(W*.62,H*.5); ctx.closePath(); ctx.fill();
+  }
+  drawPalm(ctx,W*.05,H*.55,.85,.5);
+  drawPalm(ctx,W*.95,H*.52,-.8,.5);
+}
+
+function drawSun(ctx,x,y,r){
+  ctx.fillStyle='rgba(255,230,80,.48)'; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+}
+
+function drawPalm(ctx,x,y,lean,alpha){
+  ctx.globalAlpha=alpha;
+  ctx.strokeStyle='#4a2a0a'; ctx.lineWidth=7;
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(x+lean*25,y-55,x+lean*55,y-105); ctx.stroke();
+  ctx.strokeStyle='#2a6a2a'; ctx.lineWidth=4;
+  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(x+lean*55,y-105);ctx.quadraticCurveTo(x+lean*55+i*32,y-125,x+lean*55+i*55,y-95+Math.abs(i)*14);ctx.stroke();}
+  ctx.globalAlpha=1;
+}
+
+// ═══════════════════════════════════════════
+//  CAGE SLOTS
+// ═══════════════════════════════════════════
+function buildCageSlots(){
+  const s=document.getElementById('cage-slots'); s.innerHTML='';
+  const max=Math.min(cur.target,20);
+  for(let i=0;i<max;i++){const el=document.createElement('div');el.className='cs';el.id='cs'+i;s.appendChild(el);}
+  document.getElementById('cage-label').textContent=`CAGED: 0/${cur.target}`;
+}
+function fillSlot(n){const el=document.getElementById('cs'+n);if(el){el.classList.add('filled');el.textContent='🐓';}}
+
+// ═══════════════════════════════════════════
+//  SPAWN ROOSTER
+// ═══════════════════════════════════════════
+function spawnRooster(){
+  if(!gameActive) return;
+  const isBonus=cur.bEmoji&&Math.random()<cur.bChance;
+  const pts=(isBonus?cur.bPts:10)*(cur.mult||1);
+
+  const el=document.createElement('div');
+  el.className='rooster'+(isBonus?' bonus-bird':'');
+  el.dataset.pts=pts;
+  // Inject SVG sprite — mini version of KT Dude
+  const shirtColor = isBonus ? '#FF8F00' : '#00897B';
+  const shirtDark  = isBonus ? '#E65100' : '#00695C';
+  const glowAura   = isBonus ? 'filter:drop-shadow(0 0 7px rgba(255,200,0,.9));' : '';
+  el.style.cssText += glowAura;
+  el.innerHTML = `<svg viewBox="0 0 52 64" xmlns="http://www.w3.org/2000/svg" width="52" height="64" style="display:block">
+    <!-- Comb -->
+    <ellipse cx="20" cy="5" rx="4" ry="6" fill="#e53935"/>
+    <ellipse cx="26" cy="3" rx="5" ry="7.5" fill="#e53935"/>
+    <ellipse cx="32" cy="5" rx="4" ry="6" fill="#e53935"/>
+    <!-- Neck -->
+    <rect x="20" y="34" width="12" height="8" rx="3" fill="#8B4513"/>
+    <!-- Body shirt -->
+    <rect x="10" y="38" width="32" height="22" rx="7" fill="${shirtColor}"/>
+    <circle cx="18" cy="44" r="3" fill="#FF6B35" opacity=".7"/>
+    <circle cx="26" cy="42" r="3" fill="#e53935" opacity=".65"/>
+    <circle cx="34" cy="44" r="3" fill="#FF6B35" opacity=".7"/>
+    <circle cx="16" cy="54" r="2.5" fill="#e53935" opacity=".6"/>
+    <circle cx="26" cy="56" r="3" fill="#FF6B35" opacity=".65"/>
+    <circle cx="36" cy="54" r="2.5" fill="#e53935" opacity=".6"/>
+    <polygon points="21,38 26,47 31,38" fill="${shirtDark}"/>
+    <!-- Gold chain -->
+    <path d="M15,40 Q26,50 37,40" stroke="#FFD700" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="26" cy="51" r="4" fill="#FFD700" stroke="#B8860B" stroke-width="1"/>
+    <circle cx="26" cy="51" r="2.5" fill="#FF8F00"/>
+    <!-- Arms -->
+    <ellipse cx="5" cy="46" rx="5" ry="10" fill="#8B4513" transform="rotate(-10,5,46)"/>
+    <ellipse cx="5" cy="56" rx="6" ry="5" fill="#A0522D"/>
+    <rect x="1" y="53" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <rect x="5" y="52" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <rect x="9" y="53" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <ellipse cx="47" cy="46" rx="5" ry="10" fill="#8B4513" transform="rotate(10,47,46)"/>
+    <ellipse cx="47" cy="56" rx="6" ry="5" fill="#A0522D"/>
+    <rect x="39" y="53" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <rect x="43" y="52" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <rect x="47" y="53" width="3" height="2.5" rx="1" fill="#FFD700"/>
+    <!-- HEAD -->
+    <ellipse cx="26" cy="22" rx="19" ry="19" fill="#8B4513"/>
+    <ellipse cx="20" cy="16" rx="8" ry="9" fill="#A0522D" opacity=".4"/>
+    <!-- Wattle -->
+    <ellipse cx="23" cy="37" rx="3.5" ry="5" fill="#c62828"/>
+    <ellipse cx="29" cy="37.5" rx="3" ry="4" fill="#c62828"/>
+    <!-- Left eye -->
+    <circle cx="18" cy="20" r="6" fill="white"/>
+    <circle cx="20" cy="21" r="3.5" fill="#2d1a0a"/>
+    <circle cx="20.5" cy="21.5" r="2" fill="#111"/>
+    <circle cx="17" cy="18" r="1.5" fill="white"/>
+    <circle cx="18" cy="20" r="6" fill="none" stroke="#3E2723" stroke-width="1.5"/>
+    <!-- Right eye -->
+    <circle cx="34" cy="20" r="6" fill="white"/>
+    <circle cx="32" cy="21" r="3.5" fill="#2d1a0a"/>
+    <circle cx="31.5" cy="21.5" r="2" fill="#111"/>
+    <circle cx="35" cy="18" r="1.5" fill="white"/>
+    <circle cx="34" cy="20" r="6" fill="none" stroke="#3E2723" stroke-width="1.5"/>
+    <!-- Beak -->
+    <path d="M21,30 Q26,26 31,30 Q29,35 26,36.5 Q23,35 21,30Z" fill="#F57F17"/>
+    <path d="M21,30 Q26,26 31,30 Q26,28 21,30Z" fill="#E65100"/>
+    <!-- GRILLZ -->
+    <rect x="19" y="32" width="14" height="4" rx="1.5" fill="#FFD700"/>
+    <line x1="21.5" y1="32" x2="21.5" y2="36" stroke="#B8860B" stroke-width=".8"/>
+    <line x1="24" y1="32" x2="24" y2="36" stroke="#B8860B" stroke-width=".8"/>
+    <line x1="26" y1="32" x2="26" y2="36" stroke="#B8860B" stroke-width=".8"/>
+    <line x1="28" y1="32" x2="28" y2="36" stroke="#B8860B" stroke-width=".8"/>
+    <line x1="30.5" y1="32" x2="30.5" y2="36" stroke="#B8860B" stroke-width=".8"/>
+    <rect x="19.5" y="32.5" width="13" height="1.5" rx=".5" fill="#FFEE58" opacity=".6"/>
+    <polygon points="20,32.5 20.5,34 20,35.5 19.5,34" fill="white" opacity=".9"/>
+    <polygon points="31.5,32.5 32,34 31.5,35.5 31,34" fill="white" opacity=".9"/>
+  </svg>`;
+
+  // Spawn in safe zone (avoid HUD top, cage bar bottom, brand footer)
+  const margin=50, topMin=100, botMax=window.innerHeight-90;
+  let posX=margin+Math.random()*(window.innerWidth-margin*2);
+  let posY=topMin+Math.random()*(botMax-topMin);
+  el.style.left=posX+'px'; el.style.top=posY+'px';
+
+  const spd=cur.speed;
+  let dx=(Math.random()-.5)*spd*2.4+(Math.random()<.5?spd*.4:-spd*.4);
+  let dy=(Math.random()-.5)*spd*2.4;
+  let flipT=0;
+
+  // Click/touch on rooster OR any SVG child inside it
+  el.addEventListener('click',e=>{e.stopPropagation();catchRooster(el);});
+  el.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();catchRooster(el);},{passive:false});
+  el.classList.add('spawning');
+  setTimeout(()=>el.classList.remove('spawning'),260);
+  document.getElementById('sprite-layer').appendChild(el);
+
+  // Beach level: lifeguard whistle at random bonus bird
+  if(cur.isBeach && isBonus) setTimeout(()=>flashLgWarning(),200);
+
+  // Escape timer — rooster flees if ignored too long
+  const escapeSecs = 12 + Math.random()*8;
+  const escapeTmr = setTimeout(()=>{
+    if(!gameActive||el.classList.contains('caught')||el.classList.contains('fleeing'))return;
+    el.classList.add('fleeing'); SFX.squawk();
+    setTimeout(()=>el.remove(),350);
+  }, escapeSecs*1000);
+
+  el._escaped=escapeTmr;
+  el._scared=0;
+
+  function wander(){
+    if(!gameActive||el.classList.contains('caught')||el.classList.contains('fleeing'))return;
+    if(paused){requestAnimationFrame(wander);return;}
+
+    // Speed ramp: last 10 seconds roosters get 35% faster
+    const ramp = timeLeft<=10 ? 1.35 : 1;
+    // Fear boost when near player's finger
+    const fear = el._scared>0 ? 1.8 : 1;
+    if(el._scared>0) el._scared--;
+
+    posX+=dx*ramp*fear; posY+=dy*ramp*fear;
+    const maxX=window.innerWidth-55, maxY=window.innerHeight-88;
+    if(posX<8||posX>maxX){dx*=-1;posX=Math.max(8,Math.min(maxX,posX));}
+    if(posY<98||posY>maxY){dy*=-1;posY=Math.max(98,Math.min(maxY,posY));}
+    flipT++;
+    if(flipT>45+Math.random()*85){
+      dx=(Math.random()-.5)*spd*2.6+(Math.random()<.5?spd*.3:-spd*.3);
+      dy=(Math.random()-.5)*spd*2.6;
+      flipT=0;
+      if(Math.random()<.12) SFX.squawk();
+    }
+    el.style.left=posX+'px'; el.style.top=posY+'px';
+    el.style.transform=`scaleX(${dx<0?-1:1})`;
+    requestAnimationFrame(wander);
+  }
+  wander();
+}
+
+let lgWarningTmr=null;
+function flashLgWarning(){
+  if(!cur.isBeach)return;
+  SFX.lifeguard();
+  const w=document.getElementById('lg-warning');
+  w.classList.add('show');
+  clearTimeout(lgWarningTmr);
+  lgWarningTmr=setTimeout(()=>w.classList.remove('show'),2200);
+}
+
+// ═══════════════════════════════════════════
+//  CATCH
+// ═══════════════════════════════════════════
+function catchRooster(el){
+  if(!gameActive||el.classList.contains('caught'))return;
+  el.classList.add('caught');
+  clearTimeout(el._escaped); // cancel escape timer
+  const pts=parseInt(el.dataset.pts||10);
+  combo++;
+  clearTimeout(comboTmr);
+  comboTmr=setTimeout(()=>{combo=0;document.getElementById('combo-display').classList.remove('show');},2000);
+
+  let total=pts, popText='+'+pts;
+  if(combo>=2){
+    const m=Math.min(combo,6); total=pts*m; popText=`+${total} x${m}!`;
+    showComboUI(m); SFX.combo(combo);
+    if(combo>=5) screenShake();
+  } else SFX.catch();
+
+  score+=total; caught++;
+  fillSlot(caught-1);
+  featherBurst(parseFloat(el.style.left)+26, parseFloat(el.style.top)+32);
+  scorePop(el,popText,pts===10?'#FFD93D':'#00E5CC');
+  updateHUD();
+  setTimeout(()=>el.remove(),420);
+  if(caught>=cur.target) setTimeout(()=>endGame(true),280);
+}
+
+function featherBurst(x,y){
+  const colors=['#e53935','#FF6B35','#FFD93D','#A0522D','#FF8F00'];
+  const feathers=['🪶','🪶','•','•','*'];
+  for(let i=0;i<5;i++){
+    const f=document.createElement('div');
+    f.className='feather';
+    f.textContent=feathers[i%feathers.length];
+    f.style.color=colors[i%colors.length];
+    f.style.left=(x-8)+'px'; f.style.top=(y-8)+'px';
+    const angle=(i/5)*360+Math.random()*30;
+    const dist=35+Math.random()*40;
+    f.style.setProperty('--fx', Math.cos(angle*Math.PI/180)*dist+'px');
+    f.style.setProperty('--fy', Math.sin(angle*Math.PI/180)*dist+'px');
+    f.style.setProperty('--fr', (Math.random()*360-180)+'deg');
+    document.getElementById('sprite-layer').appendChild(f);
+    setTimeout(()=>f.remove(),750);
+  }
+}
+
+function showComboUI(n){
+  const cd=document.getElementById('combo-display');
+  cd.className='show c'+Math.min(n,6);
+  cd.textContent=`🔥 COMBO x${n}!`;
+}
+
+function scorePop(el,text,color){
+  const p=document.createElement('div'); p.className='spop';
+  p.textContent=text; p.style.color=color||'#FFD93D';
+  // Center pop on the sprite (sprite is 52px wide, 64px tall)
+  p.style.left=(parseFloat(el.style.left)+26-20)+'px';
+  p.style.top=(parseFloat(el.style.top)-16)+'px';
+  document.getElementById('sprite-layer').appendChild(p);
+  setTimeout(()=>p.remove(),900);
+}
+
+// ═══════════════════════════════════════════
+//  MISS PENALTY
+// ═══════════════════════════════════════════
+function missAt(x,y){
+  if(!gameActive)return;
+  const now=Date.now();
+  if(now-lastMissTime<320)return; // debounce
+  lastMissTime=now;
+  const pen=10;
+  score=Math.max(0,score-pen);
+  misses++;
+  combo=0; document.getElementById('combo-display').classList.remove('show');
+  SFX.miss(); redFlash();
+  // pop
+  const p=document.createElement('div'); p.className='spop';
+  p.textContent='-'+pen; p.style.color='#FF5252';
+  p.style.left=(x-20)+'px'; p.style.top=(y-22)+'px';
+  document.getElementById('sprite-layer').appendChild(p);
+  setTimeout(()=>p.remove(),880);
+  // miss counter
+  document.getElementById('miss-count').textContent=misses>0?`❌ ${misses}`:'';
+  updateHUD();
+}
+
+function redFlash(){
+  let f=document.getElementById('miss-flash');
+  if(!f){f=document.createElement('div');f.id='miss-flash';
+    f.style.cssText='position:fixed;inset:0;background:rgba(255,40,40,.26);pointer-events:none;z-index:500;opacity:1;';
+    document.body.appendChild(f);}
+  f.style.opacity='1'; f.style.transition='none';
+  requestAnimationFrame(()=>{f.style.transition='opacity .38s';f.style.opacity='0';});
+}
+
+// ═══════════════════════════════════════════
+//  HUD
+// ═══════════════════════════════════════════
+function updateHUD(){
+  document.getElementById('hud-score').textContent='🏆 '+score;
+  document.getElementById('hud-timer').textContent='⏱ '+timeLeft;
+  document.getElementById('hud-level').textContent=cur.emoji+' '+cur.name.replace('\n',' ');
+  document.getElementById('cage-label').textContent=`CAGED: ${caught}/${cur.target}`;
+}
+
+// ═══════════════════════════════════════════
+//  PAUSE
+// ═══════════════════════════════════════════
+function togglePause(){paused=!paused;document.getElementById('pause-overlay').classList.toggle('hidden',!paused);}
+function resumeGame(){paused=false;document.getElementById('pause-overlay').classList.add('hidden');}
+
+// ═══════════════════════════════════════════
+//  END GAME
+// ═══════════════════════════════════════════
+function endGame(won){
+  if(!gameActive)return;
+  gameActive=false;
+  stopBGM();
+  clearInterval(timerIv); clearInterval(spawnIv);
+  const idx=cur.id;
+
+  const isNewRecord=score>0&&(!hiScores[idx]||score>hiScores[idx]);
+  if(isNewRecord){hiScores[idx]=score;}
+  const cleared=caught>=cur.target;
+  if((cleared||caught/cur.target>=0.4)&&idx+1<LEVELS.length&&!unlocked.includes(idx+1)){
+    unlocked.push(idx+1);
+  }
+  save();
+
+  if(isBonusRound&&cleared) SFX.bonusClear();
+  else if(won||cleared) SFX.levelClear();
+  else SFX.levelFail();
+
+  const nr=document.getElementById('new-record');
+  if(isNewRecord){nr.classList.add('show');setTimeout(()=>SFX.newRecord(),400);}
+  else nr.classList.remove('show');
+
+  const mult=cur.mult||1, maxPts=cur.target*16*mult, pct=score/maxPts;
+  let stars='☆☆☆',msg='';
+  if(pct>=.82){stars='⭐⭐⭐';msg=isBonusRound?'PERFECT BONUS SWEEP! 🌺':'Flawless roundup! 🤙';}
+  else if(pct>=.52){stars='⭐⭐☆';msg='Solid work, brah!';}
+  else if(pct>=.25){stars='⭐☆☆';msg='Not bad for a haole 😄';}
+  else{stars='☆☆☆';msg='Those birds got away!';}
+
+  const rr='🐓'.repeat(Math.min(caught,7))+(caught>7?` +${caught-7}`:'');
+  document.getElementById('result-title').textContent=isBonusRound&&cleared?'🌟 BONUS CLEARED!':cleared?'✅ STAGE CLEAR!':'⏱ TIME\'S UP!';
+  document.getElementById('result-roosters').textContent=rr||'…';
+  document.getElementById('result-stars').textContent=stars;
+  const missNote=misses>0?` · ${misses} miss${misses>1?'es':''}`:' · clean game!';
+  document.getElementById('result-msg').innerHTML=`${cur.emoji} ${cur.name.replace('\n',' ')} — ${caught}/${cur.target} caged${missNote}<br><em>${msg}</em>`;
+  document.getElementById('result-score').textContent=score;
+  document.getElementById('result-best').textContent=hiScores[idx]||score;
+  const nb=document.getElementById('btn-next');
+  nb.style.display=(idx+1<LEVELS.length&&unlocked.includes(idx+1))?'inline-block':'none';
+  showScreen('result-screen');
+}
+
+// ═══════════════════════════════════════════
+//  STOP / RETRY / NEXT
+// ═══════════════════════════════════════════
+function stopGame(){
+  gameActive=false; stopBGM();
+  clearInterval(timerIv); clearInterval(spawnIv);
+  document.getElementById('sprite-layer').innerHTML='';
+  document.getElementById('bonus-intro').classList.add('hidden');
+  document.getElementById('level-intro').classList.remove('show');
+  const w=document.getElementById('game-wrap');
+  if(w._mc){w.removeEventListener('click',w._mc);w.removeEventListener('touchstart',w._mt);w._mc=null;w._mt=null;}
+  if(w._mf){w.removeEventListener('mousemove',w._mf);w.removeEventListener('touchmove',w._tf);w._mf=null;w._tf=null;}
+  w.style.transform='';
+}
+function retryLevel(){SFX.coin();startLevel(cur.id);}
+function nextLevel(){const n=cur.id+1;if(n<LEVELS.length&&unlocked.includes(n)){SFX.coin();startLevel(n);}else showLevelSelect();}
+
+// resize
+window.addEventListener('resize',()=>{if(gameActive){const c=document.getElementById('bg-layer');c.width=window.innerWidth;c.height=window.innerHeight;drawScene(c,cur);}});
+
+// boot
+showScreen('title-screen');
+</script>
+</body>
+</html>
